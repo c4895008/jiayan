@@ -14,19 +14,25 @@ export interface CartItem {
 export interface Member {
   id: string;
   name: string;
-  cart: CartItem[];
+  cart?: CartItem[]; // 不再使用，保留为兼容
   joinedAt?: string;
+}
+
+export interface Order {
+  id: string;
+  familyId: string;
+  date: string;
+  memberId: string;
+  cart: CartItem[];
+  submittedAt: any; // Timestamp
 }
 
 export interface Family {
   id: string;
-  menu: Dish[];
-  status: 'open' | 'closed';
+  name: string;
   ownerId: string;
-  createdAt: string;
-}
-
-export interface SummaryItem {
-  dish: Dish;
-  totalQuantity: number;
+  menu?: Dish[];
+  todayMenu?: { [date: string]: string[] };
+  createdAt: any;
+  updatedAt: any;
 }

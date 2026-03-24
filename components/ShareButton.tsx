@@ -10,7 +10,7 @@ export default function ShareButton({ familyId }: Props) {
   const [copied, setCopied] = useState(false);
 
   const shareUrl = typeof window !== 'undefined'
-    ? `${window.location.origin}/family/${familyId}`
+    ? `${location.origin}/order/${familyId}`
     : '';
 
   const handleCopy = async () => {
